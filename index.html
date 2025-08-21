@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trouve ton resto</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 { color: #333; }
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin: 15px auto;
+      padding: 15px;
+      width: 90%;
+      max-width: 400px;
+      text-align: left;
+    }
+    input, select, button {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover { background: #45a049; }
+  </style>
+</head>
+<body>
+
+  <h1>🍽️ Trouve ton resto selon ton budget</h1>
+  <p>Entre ton budget max et découvre où manger pas cher !</p>
+
+  <input type="number" id="budget" placeholder="Ton budget (€)">
+  
+  <select id="cuisine">
+    <option value="">-- Type de cuisine (facultatif) --</option>
+    <option value="pizza">Pizza</option>
+    <option value="africain">Africain</option>
+    <option value="asiatique">Asiatique</option>
+    <option value="rapide">Rapide</option>
+  </select>
+
+  <button onclick="trouverResto()">Trouver un resto</button>
+
+  <div id="resultats"></div>
+
+  <script>
+    // Exemple de "base de données" en dur
+    const restos = [
+      { nom: "Snack 2000", prix: 5, type: "rapide" },
+      { nom: "Chez Mama", prix: 7, type: "africain" },
+      { nom: "Pizza Express", prix: 8, type: "pizza" },
+      { nom: "Wok du coin", prix: 10, type: "asiatique" },
+      { nom: "Burger Time", prix: 12, type: "rapide" },
+      { nom: "La Teranga", prix: 15, type: "africain" }
+    ];
+
+    function afficherTous() {
+      const resultatsDiv = document.getElementById("resultats");
+      resultatsDiv.innerHTML = restos.map(r => `
+        <div class="card">
+          <h3>${r.nom}</h3>
+          <p>💰 Prix moyen : ${r.prix} €</p>
+          <p>🍴 Type : ${r.type}</p>
+        </div>
+      `).join("");
+    }
+
+    function trou
